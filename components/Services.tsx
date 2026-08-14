@@ -10,6 +10,28 @@ const imageModules = import.meta.glob<{ default: string }>('../public/images/car
   eager: true
 });
 
+const niceTitleMap: Record<string, string> = {
+  'semis-de-ble': 'Semis de blé',
+  'plantation': 'Plantation',
+  'plantation-deux': 'Plantation',
+  'plantation-pommes-de-terre': 'Plantation de pommes de terre',
+  'recolte-pommes-de-terre': 'Récolte de pommes de terre',
+  'recolte-ble': 'Récolte de blé',
+  'labour-du-sol': 'Labour du sol',
+  'dechaumage-du-sol': 'Déchaumage du sol',
+  'preparation-de-sol': 'Préparation de sol',
+  'pressage-fourrage': 'Pressage du fourrage',
+  'entretien-des-haies': 'Entretien des haies',
+};
+
+const niceCategoryMap: Record<string, string> = {
+  '01-plantation': 'Plantation',
+  '02-preparation': 'Préparation',
+  '03-recolte': 'Récolte',
+  '04-fourrage': 'Fourrage',
+  '05-entretien': 'Entretien',
+};
+
 const Services: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -24,7 +46,7 @@ const Services: React.FC = () => {
         const sortOrder = match ? parseInt(match[1], 10) : 999;
         const categoryNameClean = match ? match[2] : categoryFolder;
         // Formater le nom de catégorie pour affichage
-        const category = categoryNameClean
+        const category = niceCategoryMap[categoryFolder] || categoryNameClean
           .split('-')
           .map(word => word.charAt(0).toUpperCase() + word.slice(1))
           .join(' ');
@@ -37,7 +59,7 @@ const Services: React.FC = () => {
           .join(' ');
         return {
           src: url,
-          title: formattedTitle,
+          title: niceTitleMap[fileName] || formattedTitle,
           category,
           sortOrder,
         };
