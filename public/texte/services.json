@@ -6,8 +6,8 @@
     "unite": "Hectare+heure"
   },
   {
-    "title": "Arrachage",
-    "desc": "Arrachage de vos cultures en planches/buttes (plus d’informations à venir).",
+    "title": "Arrachage de pommes de terre",
+    "desc": "Arrachage de pommes de terre et de cultures en buttes avec arracheuse Grimme, pour une récolte soignée et un bon débit de chantier.",
     "icon": "Upload",
     "unite": "Hectare"
   },
@@ -30,7 +30,7 @@
     "unite": "Heure"
   },
   {
-    "title": "labour",
+    "title": "Labour",
     "desc": "Labour avec une charrue 6 corps varilarge.",
     "icon": "Tractor",
     "unite": "Hectare"
